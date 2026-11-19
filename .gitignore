@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datasets and outputs
+data/
+checkpoints/
+outputs/
+
+# Model weights
+*.pt
+*.pth
+*.safetensors
+
+# Credentials
+.env
+.env.*
