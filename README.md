@@ -23,6 +23,19 @@ Install the required packages:
 
 ```bash
 python -m pip install -r requirements.txt
+
+```
+## Running the Project
+
+1. Inspect the dataset:
+   python src/inspect_data.py
+
+2. Create the training/validation split:
+   python src/split_data.py
+
+3. Evaluate BM25:
+   python src/evaluate.py
+
 ```
 
 ## Data Preparation
