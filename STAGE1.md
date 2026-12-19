@@ -1,0 +1,296 @@
+# Stage 1: first-stage retrieval, features and stacking
+
+These scripts produced the intermediate files listed in README.md. They are the original development
+scripts, unchanged except for the seed header at the top of each file. Rerunning all of them takes several
+days on one 8 GB GPU; the indented tree below gives the order (a script needs everything listed beneath it).
+
+
+### needed by `train_large_ce_v252.py`
+- `outputs/dynamic_negatives_v193` <- `mine_dynamic_negatives_v193.py`
+  - `train_contrastive_encoder_v192.py` (code used by `mine_dynamic_negatives_v193.py`)
+    - `outputs/contrastive_encoder_v191` <- `train_contrastive_encoder_v191.py`
+      - `outputs/dual_stage_ranking_v171` <- `evaluate_dual_stage_ranking_v171.py`
+        - `outputs/expanded_ce_recovery_v170` <- `evaluate_expanded_ce_recovery_v170.py`
+          - `outputs/confidence_reranker_v169` <- `evaluate_confidence_reranker_v169.py`
+            - `outputs/independent_evidence_v121e2` <- `validate_top100_evidence_v121e2.py`
+              - `outputs/hybrid_retrieval_v15` <- `hybrid_retrieval_v15.py`
+                - `outputs/multi_objective_v5` <- `train_multi_objective_v5.py`
+                  - `outputs/boundary_confidence_v4` <- `extract_v4_core.py`, `find_v4_source.py`, `recover_v4_dependencies.py`
+                - `outputs/multi_review_evidence_v6` <- `multi_review_evidence_v6.py`
+              - `outputs/independent_evidence_v121d2` <- `rank_top100_evidence_v121d2.py`
+                - `outputs/independent_features_v121d1` <- `rank_top100_features_v121d1.py`
+                  - `outputs/independent_ce_v121c` <- `complete_top100_ce_v121c.py`, `complete_top100_ce_v122long.py`
+                    - `outputs/independent_ranker_v120d` <- `validate_independent_v120d.py`
+                      - `outputs/expanded_ce_holdout_v118e2` <- `score_expanded_top300_holdout_v118e2.py`
+                        - `outputs/expanded_ce_holdout_v118e` <- `score_expanded_holdout_v118e.py`
+                          - `outputs/expanded_holdout_v118d` <- `build_expanded_holdout_v118d.py`
+                            - `outputs/balanced_holdout_v66` <- `validate_balanced_v66.py`
+                              - `outputs/query_length_v63` <- `evaluate_query_length_v63.py`
+                                - `outputs/retriever_fields_v53` <- `evaluate_fields_bert_v53.py`, `validate_bert_v53.py`
+                                  - `outputs/retriever_sweep_v39` <- `sweep_retriever_v39.py`
+                                - `outputs/retriever_long_v56` <- `train_long_bert_v56.py`, `validate_bert_v56.py`
+                              - `outputs/retriever_balanced_v66` <- `train_balanced_bert_v66.py`
+                            - `outputs/dual_holdout_v71` <- `validate_dual_v71.py`
+                              - `outputs/retriever_dual_v71` <- `train_dual_retriever_v71.py`
+                            - `outputs/field_holdout_v118c` <- `evaluate_field_holdout_v118c.py`
+                              - `outputs/attribute_holdout_v118b` <- `rank_attribute_holdout_v118b.py`
+                                - `outputs/attribute_rank_v82` <- `rank_attribute_v82.py`
+                                  - `outputs/hybrid_ce_v74` <- `score_hybrid_v74.py`
+                                    - `outputs/attention_ranker_v16` <- `train_attention_v16.py`
+                                      - `outputs/multi_review_attention_v16` <- `prepare_attention_v16.py`
+                                    - `outputs/bert_hard_negative_v7` <- `prepare_bert_v7.py`
+                                    - `outputs/hybrid_retrieval_v73` <- `hybrid_retrieval_v73.py`
+                                      - `outputs/reviewwise_score_v26` <- `score_reviewwise_v26.py`
+                                        - `outputs/reviewwise_v25` <- `train_reviewwise_v25.py`
+                                      - `outputs/tfidf_wordchar_v58` <- `sweep_tfidf_wordchar_v58.py`
+                                  - `outputs/ranking_fusion_v75` <- `ranking_fusion_v75.py`
+                                  - `outputs/ranking_fusion_v80a` <- `ranking_fusion_v80a.py`
+                                    - `outputs/review_logits_v79` <- `score_review_logits_v79.py`, `sweep_review_pooling_v79.py`
+                                - `outputs/ranking_holdout_v77` <- `validate_fusion_v77.py`
+                                  - `outputs/hybrid_ce_holdout_v77` <- `score_holdout_v77.py`
+                                    - `outputs/hybrid_holdout_v77` <- `build_holdout_v77.py`
+                                      - `outputs/tfidf_v58_holdout` <- `validate_tfidf_v58.py`
+                              - `outputs/late_fusion_v92` <- `ranking_late_fusion_v92.py`
+                                - `outputs/field_late_bert_v90` <- `evaluate_field_late_bert_v90.py`
+                                - `outputs/idf_late_bert_v89` <- `evaluate_idf_late_bert_v89.py`
+                                - `outputs/late_bert_v88` <- `evaluate_late_bert_v88.py`
+                                - `outputs/review_late_bert_v91` <- `evaluate_review_late_bert_v91.py`
+                            - `outputs/hybrid_expansion_v96` <- `expand_candidates_v96.py`
+                        - `outputs/expanded_fusion_holdout_v118f` <- `ranking_expanded_holdout_v118f.py`
+                          - `outputs/expanded_fusion_v98` <- `ranking_expanded_v98.py`
+                            - `outputs/expanded_ce_v97` <- `score_expanded_v97.py`
+                        - `outputs/hybrid_holdout_v118d2` <- `ranking_hybrid_holdout_v118d2.py`
+                          - `outputs/hybrid_retrieval_v115` <- `ranking_hybrid_v115.py`
+                            - `outputs/field_retrieval_v102` <- `evaluate_field_retrieval_v102.py`
+                            - `outputs/multivector_bert_v101` <- `evaluate_multivector_bert_v101.py`
+                            - `outputs/retrieval_fusion_v103` <- `ranking_retrieval_fusion_v103.py`
+                            - `outputs/retriever_inbatch_v87` <- `train_inbatch_bert_v87.py`
+                            - `outputs/sparse_fusion_v114` <- `ranking_sparse_fusion_v114.py`
+                              - `outputs/tfidf_advanced_v113` <- `evaluate_tfidf_advanced_v113.py`
+                          - `outputs/retriever_holdout_v118d2` <- `evaluate_retriever_holdout_v118d2.py`
+                          - `outputs/sparse_holdout_v118d2` <- `evaluate_sparse_holdout_v118d2.py`
+                            - `outputs/bm25f_v111` <- `evaluate_bm25f_v111.py`
+                            - `outputs/review_bm25_v112` <- `evaluate_review_bm25_v112.py`
+                      - `outputs/independent_hybrid_v119` <- `independent_hybrid_v119.py`
+                        - `outputs/deploy_v27` <- `deploy_ranker_v27.py`
+                        - `outputs/test_retrieval_v119` <- `retrieve_test_v14_v119.py`, `retrieve_test_v58_v119.py`, `retrieve_test_v71_v119.py`
+                      - `outputs/independent_ranker_v120c` <- `rank_independent_v120c.py`
+                        - `outputs/independent_ranking_v120` <- `prepare_independent_ce_v120.py`
+                          - `outputs/expanded_ce_v116` <- `score_expanded_v116.py`
+              - `outputs/independent_features_v121e1` <- `validate_top100_features_v121e1.py`
+            - `outputs/model_consensus_v168` <- `evaluate_model_consensus_v168.py`
+              - `outputs/attribute_bm25_v164` <- `evaluate_attribute_bm25_v164.py`
+                - `outputs/bidirectional_alignment_v153` <- `evaluate_bidirectional_alignment_v153.py`
+                  - `outputs/discriminative_phrase_v151` <- `evaluate_discriminative_phrase_v151.py`
+                    - `outputs/discriminative_prf_v143` <- `evaluate_discriminative_prf_v143.py`
+                      - `outputs/contrastive_rerank_v142` <- `evaluate_contrastive_rerank_v142.py`
+                    - `outputs/field_semantic_v150` <- `evaluate_field_semantic_v150.py`
+                      - `outputs/global_oracle_v149a` <- `diagnose_global_oracle_v149a.py`
+                        - `outputs/adaptive_fusion_v141b` <- `evaluate_adaptive_fusion_v141b.py`
+                        - `outputs/cached_semantic_v148` <- `evaluate_cached_semantic_v148.py`
+                          - `outputs/expanded_ranker_v146b` <- `evaluate_expanded_ranker_v146b.py`
+                            - `outputs/full_corpus_prf_v145` <- `evaluate_full_corpus_prf_v145.py`
+                          - `outputs/semantic_cache_v147a` <- `integrate_semantic_cache_v147a.py`
+                            - `outputs/independent_ce_v121c_top300` <- `score_top300_ce_v121c.py`
+                              - `complete_top100_ce_v121c.py` (code used by `score_top300_ce_v121c.py`)
+                          - `outputs/shortlist_diagnosis_v147b` <- `diagnose_shortlist_v147b.py`
+                        - `outputs/oracle_analysis_v140` <- `evaluate_oracle_v140.py`
+                        - `outputs/prf_ranker_v144` <- `evaluate_prf_ranker_v144.py`
+                      - `outputs/late_interaction_v18` <- `evaluate_late_interaction_v18.py`
+                - `outputs/multiview_dense_v163` <- `evaluate_multiview_dense_v163.py`
+                  - `outputs/list_aware_reranker_v162` <- `evaluate_list_aware_reranker_v162.py`
+                    - `outputs/pairwise_boundary_v157` <- `evaluate_pairwise_boundary_v157.py`
+                      - `outputs/existing_model_complementarity_v156` <- `evaluate_existing_model_complementarity_v156.py`
+                        - `outputs/boundary_late_interaction_v155` <- `train_boundary_late_interaction_v155.py`
+                          - `outputs/residual_late_interaction_v154` <- `train_residual_late_interaction_v154.py`
+              - `outputs/expanded_multiview_v167` <- `evaluate_expanded_multiview_v167.py`
+                - `outputs/direct_pairwise_ce_v166` <- `train_direct_pairwise_ce_v166.py`
+                  - `evaluate_long_context_ce_v159b.py` (code used by `train_direct_pairwise_ce_v166.py`)
+                  - `outputs/residual_dense_v165` <- `train_residual_dense_v165.py`
+                    - `evaluate_multiview_dense_v163.py` (code used by `train_residual_dense_v165.py`)
+      - `outputs/multisource_negatives_v190` <- `mine_multisource_negatives_v190.py`
+        - `evaluate_sparse_retrieval_v188_v189.py` (code used by `mine_multisource_negatives_v190.py`)
+          - `outputs/full_corpus_dense_v175` <- `evaluate_full_corpus_dense_v175.py`
+            - `outputs/discriminative_ce_v174` <- `train_discriminative_ce_v174.py`
+              - `outputs/large_scale_dense_v173` <- `train_large_scale_dense_v173.py`
+                - `evaluate_multiview_dense_v163.py` (code used by `train_large_scale_dense_v173.py`)
+                - `outputs/large_scale_lexical_v172` <- `train_large_scale_lexical_v172.py`
+          - `outputs/large_scale_boundary_v184` <- `train_large_scale_boundary_v184.py`
+            - `outputs/candidate_transformer_v183` <- `train_candidate_transformer_v183.py`
+              - `outputs/discriminative_attributes_v180` <- `evaluate_discriminative_attributes_v180.py`
+                - `outputs/supervised_stacking_v176` <- `evaluate_supervised_stacking_v176.py`
+      - `outputs/sparse_retrieval_v188_v189` <- `evaluate_sparse_retrieval_v188_v189.py`
+  - `outputs/contrastive_encoder_v192` <- `train_contrastive_encoder_v192.py`
+
+### needed by `02_score_ce.py`
+- `outputs/test_semantic_v178` <- `build_test_semantic_v178.py`
+  - `deploy_v121_v129.py` (code used by `build_test_semantic_v178.py`)
+  - `evaluate_attribute_bm25_v164.py` (code used by `build_test_semantic_v178.py`)
+  - `evaluate_bidirectional_alignment_v153.py` (code used by `build_test_semantic_v178.py`)
+  - `evaluate_multiview_dense_v163.py` (code used by `build_test_semantic_v178.py`)
+  - `outputs/final_test_v178a` <- `prepare_final_test_v178a.py`
+  - `outputs/test_dense_v178c2` <- `build_test_dense_v178c2.py`
+    - `deploy_v121_v129.py` (code used by `build_test_dense_v178c2.py`)
+    - `evaluate_multiview_dense_v163.py` (code used by `build_test_dense_v178c2.py`)
+    - `outputs/test_features_v178b` <- `rebuild_test_features_v178b.py`
+      - `deploy_v121_v129.py` (code used by `rebuild_test_features_v178b.py`)
+  - `outputs/test_lexical_v178c1` <- `build_test_lexical_v178c1.py`
+    - `deploy_v121_v129.py` (code used by `build_test_lexical_v178c1.py`)
+    - `train_large_scale_lexical_v172.py` (code used by `build_test_lexical_v178c1.py`)
+
+### needed by `03_final_fusion.py`
+- `rebuild_supervised_v14.py` (added: writes product_ids.json / data_split.json or the base retriever)
+- `evaluate_lexical_translation_v228.py` (added: writes product_ids.json / data_split.json or the base retriever)
+- `train_candidate_width_v139.py` (added: writes product_ids.json / data_split.json or the base retriever)
+  - `complete_top100_ce_v121c.py` (code used by `train_candidate_width_v139.py`)
+  - `outputs/cross_boundary_v123a_pilot` <- `train_cross_boundary_v123a.py`
+    - `complete_top100_ce_v121c.py` (code used by `train_cross_boundary_v123a.py`)
+    - `outputs/hard_negative_v122c` <- `build_training_groups_v122c.py`
+- `train_joint_reviews_v137.py` (added: writes product_ids.json / data_split.json or the base retriever)
+  - `complete_top100_ce_v121c.py` (code used by `train_joint_reviews_v137.py`)
+
+## Scripts (130)
+
+- `build_expanded_holdout_v118d.py`
+- `build_holdout_v77.py`
+- `build_test_dense_v178c2.py`
+- `build_test_lexical_v178c1.py`
+- `build_test_semantic_v178.py`
+- `build_training_groups_v122c.py`
+- `complete_top100_ce_v121c.py`
+- `complete_top100_ce_v122long.py`
+- `deploy_ranker_v27.py`
+- `deploy_v121_v129.py`
+- `diagnose_global_oracle_v149a.py`
+- `diagnose_shortlist_v147b.py`
+- `evaluate_adaptive_fusion_v141b.py`
+- `evaluate_attribute_bm25_v164.py`
+- `evaluate_bidirectional_alignment_v153.py`
+- `evaluate_bm25f_v111.py`
+- `evaluate_cached_semantic_v148.py`
+- `evaluate_confidence_reranker_v169.py`
+- `evaluate_contrastive_rerank_v142.py`
+- `evaluate_discriminative_attributes_v180.py`
+- `evaluate_discriminative_phrase_v151.py`
+- `evaluate_discriminative_prf_v143.py`
+- `evaluate_dual_stage_ranking_v171.py`
+- `evaluate_existing_model_complementarity_v156.py`
+- `evaluate_expanded_ce_recovery_v170.py`
+- `evaluate_expanded_multiview_v167.py`
+- `evaluate_expanded_ranker_v146b.py`
+- `evaluate_field_holdout_v118c.py`
+- `evaluate_field_late_bert_v90.py`
+- `evaluate_field_retrieval_v102.py`
+- `evaluate_field_semantic_v150.py`
+- `evaluate_fields_bert_v53.py`
+- `evaluate_full_corpus_dense_v175.py`
+- `evaluate_full_corpus_prf_v145.py`
+- `evaluate_idf_late_bert_v89.py`
+- `evaluate_late_bert_v88.py`
+- `evaluate_late_interaction_v18.py`
+- `evaluate_lexical_translation_v228.py`
+- `evaluate_list_aware_reranker_v162.py`
+- `evaluate_long_context_ce_v159b.py`
+- `evaluate_model_consensus_v168.py`
+- `evaluate_multivector_bert_v101.py`
+- `evaluate_multiview_dense_v163.py`
+- `evaluate_oracle_v140.py`
+- `evaluate_pairwise_boundary_v157.py`
+- `evaluate_prf_ranker_v144.py`
+- `evaluate_query_length_v63.py`
+- `evaluate_retriever_holdout_v118d2.py`
+- `evaluate_review_bm25_v112.py`
+- `evaluate_review_late_bert_v91.py`
+- `evaluate_sparse_holdout_v118d2.py`
+- `evaluate_sparse_retrieval_v188_v189.py`
+- `evaluate_supervised_stacking_v176.py`
+- `evaluate_tfidf_advanced_v113.py`
+- `expand_candidates_v96.py`
+- `extract_v4_core.py`
+- `find_v4_source.py`
+- `hybrid_retrieval_v15.py`
+- `hybrid_retrieval_v73.py`
+- `independent_hybrid_v119.py`
+- `integrate_semantic_cache_v147a.py`
+- `mine_dynamic_negatives_v193.py`
+- `mine_multisource_negatives_v190.py`
+- `multi_review_evidence_v6.py`
+- `prepare_attention_v16.py`
+- `prepare_bert_v7.py`
+- `prepare_final_test_v178a.py`
+- `prepare_independent_ce_v120.py`
+- `rank_attribute_holdout_v118b.py`
+- `rank_attribute_v82.py`
+- `rank_independent_v120c.py`
+- `rank_top100_evidence_v121d2.py`
+- `rank_top100_features_v121d1.py`
+- `ranking_expanded_holdout_v118f.py`
+- `ranking_expanded_v98.py`
+- `ranking_fusion_v75.py`
+- `ranking_fusion_v80a.py`
+- `ranking_hybrid_holdout_v118d2.py`
+- `ranking_hybrid_v115.py`
+- `ranking_late_fusion_v92.py`
+- `ranking_retrieval_fusion_v103.py`
+- `ranking_sparse_fusion_v114.py`
+- `rebuild_supervised_v14.py`
+- `rebuild_test_features_v178b.py`
+- `recover_v4_dependencies.py`
+- `retrieve_test_v14_v119.py`
+- `retrieve_test_v58_v119.py`
+- `retrieve_test_v71_v119.py`
+- `score_expanded_holdout_v118e.py`
+- `score_expanded_top300_holdout_v118e2.py`
+- `score_expanded_v116.py`
+- `score_expanded_v97.py`
+- `score_holdout_v77.py`
+- `score_hybrid_v74.py`
+- `score_review_logits_v79.py`
+- `score_reviewwise_v26.py`
+- `score_top300_ce_v121c.py`
+- `sweep_retriever_v39.py`
+- `sweep_review_pooling_v79.py`
+- `sweep_tfidf_wordchar_v58.py`
+- `train_attention_v16.py`
+- `train_balanced_bert_v66.py`
+- `train_boundary_late_interaction_v155.py`
+- `train_candidate_transformer_v183.py`
+- `train_candidate_width_v139.py`
+- `train_contrastive_encoder_v191.py`
+- `train_contrastive_encoder_v192.py`
+- `train_cross_boundary_v123a.py`
+- `train_direct_pairwise_ce_v166.py`
+- `train_discriminative_ce_v174.py`
+- `train_dual_retriever_v71.py`
+- `train_inbatch_bert_v87.py`
+- `train_joint_reviews_v137.py`
+- `train_large_scale_boundary_v184.py`
+- `train_large_scale_dense_v173.py`
+- `train_large_scale_lexical_v172.py`
+- `train_long_bert_v56.py`
+- `train_multi_objective_v5.py`
+- `train_residual_dense_v165.py`
+- `train_residual_late_interaction_v154.py`
+- `train_reviewwise_v25.py`
+- `validate_balanced_v66.py`
+- `validate_bert_v53.py`
+- `validate_bert_v56.py`
+- `validate_dual_v71.py`
+- `validate_fusion_v77.py`
+- `validate_independent_v120d.py`
+- `validate_tfidf_v58.py`
+- `validate_top100_evidence_v121e2.py`
+- `validate_top100_features_v121e1.py`
+
+## Folders whose producing script was not identified automatically
+
+- `outputs/data_split.json` (read by `hybrid_retrieval_v15.py`)
+- `outputs/top10_triple_rank_fusion_v1` (read by `recover_v4_dependencies.py`)
+- `outputs/top50_boundary_lambdamart_v2` (read by `recover_v4_dependencies.py`)
+- `outputs/ranking_loss_comparison_v1` (read by `train_multi_objective_v5.py`)
+- `outputs/product_ids.json` (read by `hybrid_retrieval_v15.py`)
+- `outputs/supervised_retriever_rebuilt` (read by `hybrid_retrieval_v15.py`)
+- `outputs/field_retrieval_v102_cache` (read by `evaluate_field_retrieval_v102.py`)
+- `outputs/listwise_ce_v252_microsoft_deberta_v3_large_f8_n18000` (read by `02_score_ce.py`)
+- `outputs/deploy_v121_v129` (read by `deploy_v121_v129.py`)
+- `outputs/hard_negatives_threeway_train18000.json` (read by `build_training_groups_v122c.py`)
