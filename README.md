@@ -1,4 +1,4 @@
-# DATA304 Final Project — Which Product Are These Reviews About?
+﻿# DATA304 Final Project — Which Product Are These Reviews About?
 
 Student ID 2023100019 · Kaggle team `korea-dt-77` · public leaderboard Recall@10 **0.88256**
 
@@ -42,7 +42,7 @@ pilot experiments with other models (not used in the pipeline) are in `STAGE1.md
 
 ## Intermediate files (Google Drive)
 The first stage (see `STAGE1.md`) trains several retrievers and rankers and takes many days to rerun,
-so its results and the trained cross-encoder are provided: **<DRIVE LINK>**. Unpack into `outputs/`:
+so its results and the trained cross-encoder are provided: **<DRIVE LINK>**. Unpack the archive in the repository root; it already contains the `outputs/` folder (so that `outputs/product_ids.json` exists):
 
 | File | Content | Produced by |
 |---|---|---|
