@@ -42,7 +42,7 @@ pilot experiments with other models (not used in the pipeline) are in `STAGE1.md
 
 ## Intermediate files (Google Drive)
 The first stage (see `STAGE1.md`) trains several retrievers and rankers and takes many days to rerun,
-so its results and the trained cross-encoder are provided: **<DRIVE LINK>**. Unpack the archive in the repository root; it already contains the `outputs/` folder (so that `outputs/product_ids.json` exists):
+so its results and the trained cross-encoder are provided: **https://drive.google.com/file/d/18Cp6ms7tws_YDJ4CSeB5NpCdccqpQLOw/view?usp=sharing**. Unpack the archive in the repository root; it already contains the `outputs/` folder (so that `outputs/product_ids.json` exists):
 
 | File | Content | Produced by |
 |---|---|---|
