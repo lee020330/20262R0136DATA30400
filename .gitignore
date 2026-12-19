@@ -1,0 +1,15 @@
+# provided data and everything derived from it stay out of the repository (review text must not be published)
+data/
+outputs/
+local_research/
+*.npz
+*.npy
+*.csv
+*.safetensors
+*.bin
+*.pt
+failure_examples*
+*cases*.txt
+__pycache__/
+.venv/
+.vscode/
